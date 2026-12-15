@@ -9,7 +9,7 @@
 // dependencies and keeps no state; responses from those two places are cached for a few
 // minutes. Transport: MCP Streamable HTTP, stateless, JSON responses only.
 
-const VERSION = "0.14.0";
+const VERSION = "0.14.1";
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_REGISTRY = "https://kausalflow.github.io/gleanyard-registry/";
 const RAW = "https://raw.githubusercontent.com/";

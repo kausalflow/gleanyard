@@ -32,7 +32,7 @@ this way: three Berlin family event calendars, collected daily into one schema.
 - **Ask from any AI app:** add `https://gleanyard.kausalflow.com/mcp` as a
   custom connector in claude.ai, ChatGPT or another MCP client. It searches the source
   registry and reads public projects' records and health, read-only.
-- **In your own workflows:** `uses: kausalflow/gleanyard@v0.14.0`.
+- **In your own workflows:** `uses: kausalflow/gleanyard@v0.14.1`.
 
 See [Use without installing](https://gleanyard.kausalflow.com/concepts/no-install/).
 With Python: `pip install gleanyard && gleanyard init my-project`; in Claude Code:

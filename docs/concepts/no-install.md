@@ -110,7 +110,7 @@ and runs commands, one per line:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: kausalflow/gleanyard@v0.14.0
+- uses: kausalflow/gleanyard@v0.14.1
   with:
     run: |
       validate
