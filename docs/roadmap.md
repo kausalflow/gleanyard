@@ -102,6 +102,10 @@ access, in a repo of its own.
 - The hub reads DataHerb job statuses (0.14.1): a `dataherb.status/v1` file, listed by URL
   or as `{repo, status_path}`, becomes a project on the dashboard with its checks as sources,
   so DataHerb datasets that are not gleanyard projects get the same alerts.
+- Fixes found on a WordPress events API (0.14.1): `click` is a declared dependency, so a fresh
+  install starts again now that typer no longer brings it; a response header that is not
+  ASCII no longer ends a run; and `*` in a dot path reads every value of an object whose keys
+  vary (`venue.*.name`).
 
 ## Decisions so far
 
