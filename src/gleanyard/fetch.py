@@ -237,11 +237,12 @@ class Fetcher:
                         f"response from {url} exceeds {self.limits.max_response_bytes} bytes",
                     )
             # The body is already decoded, so drop headers that describe the wire form.
-            headers = {
-                key: value
-                for key, value in response.headers.items()
-                if key.lower() not in {"content-encoding", "content-length", "transfer-encoding"}
-            }
+            # Raw bytes, not text: a server may send a header value that is not ASCII, and
+            # httpx would refuse to encode it again.
+            wire = {b"content-encoding", b"content-length", b"transfer-encoding"}
+            headers = [
+                (key, value) for key, value in response.headers.raw if key.lower() not in wire
+            ]
             return httpx.Response(response.status_code, headers=headers, content=bytes(body))
 
     def _count_request(self) -> None:
