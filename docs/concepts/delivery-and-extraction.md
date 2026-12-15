@@ -42,7 +42,8 @@ extract:
 
 Dot paths reach into nested JSON: `offers.0.price` is the price of the first offer, and `*` reads
 every element of a list: `resources.*.format` is the list of formats of all resources, for a
-field with `many: true`. `jsonld` mappings take the same paths.
+field with `many: true`. On an object whose keys vary, `*` reads every value: `venue.*.name`
+is the list of names in `{"some-slug": {"name": ...}}`. `jsonld` mappings take the list form.
 
 A list tries each key in turn and takes the first that has a value:
 `country: [country_name, COUNTRY]` falls back to the code when there is no name.
