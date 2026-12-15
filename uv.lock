@@ -1232,6 +1232,7 @@ name = "gleanyard"
 version = "0.14.0"
 source = { editable = "." }
 dependencies = [
+    { name = "click" },
     { name = "cssselect" },
     { name = "httpx" },
     { name = "icalendar" },
@@ -1270,6 +1271,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
+    { name = "click", specifier = ">=8,<9" },
     { name = "crawl4ai", marker = "extra == 'map'", specifier = ">=0.7" },
     { name = "cssselect", specifier = ">=1.2,<2" },
     { name = "httpx", specifier = ">=0.27,<1" },

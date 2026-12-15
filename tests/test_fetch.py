@@ -242,6 +242,22 @@ def test_text_uses_declared_charset():
     assert fetcher(site).get("https://example.org/events.json").text == "Köln"
 
 
+def test_non_ascii_response_header_is_kept():
+    # WordPress sites send notices such as "X-WP-DoingItWrong: ... obrigatório ..." in Latin-1.
+    notice = "Falta o argumento obrigatório".encode("latin-1")
+    site = Site(
+        {
+            "https://example.org/events.json": httpx.Response(
+                200,
+                headers=[(b"X-Notice", notice), (b"Content-Type", b"application/json")],
+                content=b"[]",
+            )
+        }
+    )
+    result = fetcher(site).get("https://example.org/events.json")
+    assert result.body == b"[]"
+
+
 def test_retention_keeps_last_good_and_collects_garbage(cache):
     now = datetime.now(UTC)
     site = Site({"https://example.org/events.json": lambda _: httpx.Response(200, text=str(now))})

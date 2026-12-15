@@ -181,7 +181,11 @@ def test_lookup_star_reads_every_list_element():
     assert lookup(item, "resources.*.format") == ["CSV", "JSON"]
     assert lookup(item, "resources.*.missing") is None
     assert lookup(item, "none.*.x") is None
-    assert lookup({"a": {"b": 1}}, "a.*.b") is None  # not a list
+    assert lookup({"a": "text"}, "a.*.b") is None  # neither a list nor an object
+    # An object keyed by slugs that vary (WordPress taxonomies): every value is read.
+    venue = {"venue": {"teatro-x": {"name": "Teatro X"}, "museu-y": {"name": "Museu Y"}}}
+    assert lookup(venue, "venue.*.name") == ["Teatro X", "Museu Y"]
+    assert lookup({"venue": {}}, "venue.*.name") is None
 
 
 WIDE = b"surveyDate,gacdisa,nocdisa,other\n2026-09-01,-8.7,ND,1\n2026-10-01,10.7,,2\n"
